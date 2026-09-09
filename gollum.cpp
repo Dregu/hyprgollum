@@ -1,7 +1,6 @@
 #include "gollum.hpp"
 
 #include <hyprland/src/debug/log/Logger.hpp>
-#include <hyprland/src/desktop/Workspace.hpp>
 #include <hyprland/src/helpers/math/Direction.hpp>
 #include <hyprland/src/layout/algorithm/Algorithm.hpp>
 #include <hyprland/src/layout/space/Space.hpp>
@@ -488,7 +487,7 @@ void CGollumAlgorithm::moveTargetInDirection(SP<ITarget> t, Math::eDirection dir
         const auto PMONINDIR = State::monitorState()->query().relativeTo(t->space()->workspace()->m_monitor.lock()).inDirection(dir).run();
         if (*PMONITORFALLBACK && PMONINDIR && PMONINDIR != t->space()->workspace()->m_monitor.lock()) {
             const auto TARGETWS = PMONINDIR->m_activeWorkspace;
-            t->assignToSpace(TARGETWS->m_space);
+            t->assignToSpace(TARGETWS->space());
         }
     } else
         swapTargets(t, NEW->layoutTarget());
