@@ -15,7 +15,7 @@
 #include <hyprland/src/config/values/types/IntValue.hpp>
 #include <hyprland/src/config/values/types/StringValue.hpp>
 #include <hyprland/src/state/MonitorState.hpp>
-#include "hyprland/src/managers/fullscreen/FullscreenController.hpp"
+#include "hyprland/src/fullscreen/FullscreenController.hpp"
 
 #include <cstring>
 
@@ -34,7 +34,7 @@ void CGollumAlgorithm::newTarget(SP<ITarget> target) {
     if (!m_next.empty())
         NEW = m_next;
     auto       WIN         = Desktop::focusState()->window();
-    const auto MOUSECOORDS = g_pInputManager->getMouseCoordsInternal();
+    const auto MOUSECOORDS = Input::mgr()->getMouseCoordsInternal();
     if (const auto DATA = getClosestNode(MOUSECOORDS); DATA) {
         if (const auto TARGET = DATA->target.lock(); TARGET) {
             if (!WIN || NEW.starts_with("s"))
@@ -101,8 +101,8 @@ void CGollumAlgorithm::newTarget(SP<ITarget> target) {
 }
 
 void CGollumAlgorithm::movedTarget(SP<ITarget> target, std::optional<Vector2D> focalPoint) {
-    if (g_layoutManager->dragController()->wasDraggingWindow()) {
-        const auto MOUSECOORDS = g_pInputManager->getMouseCoordsInternal();
+    if (Layout::mgr()->dragController()->wasDraggingWindow()) {
+        const auto MOUSECOORDS = Input::mgr()->getMouseCoordsInternal();
         if (const auto NODE = getClosestNode(MOUSECOORDS); NODE) {
             auto       t      = NODE->target.lock();
             auto       it     = std::ranges::find_if(m_gollumData, [t](const auto& data) { return data->target.lock() == t; });
