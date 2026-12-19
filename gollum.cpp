@@ -4,7 +4,8 @@
 #include <hyprland/src/helpers/math/Direction.hpp>
 #include <hyprland/src/layout/algorithm/Algorithm.hpp>
 #include <hyprland/src/layout/space/Space.hpp>
-#include "hyprland/src/desktop/view/window/WindowPresentation.hpp"
+#include <hyprland/src/desktop/view/window/Window.hpp>
+#include <hyprland/src/desktop/view/window/WindowPresentation.hpp>
 #include <hyprland/src/desktop/state/FocusState.hpp>
 #include <hyprland/src/config/ConfigValue.hpp>
 #include <hyprland/src/config/shared/workspace/WorkspaceRuleManager.hpp>
@@ -15,7 +16,7 @@
 #include <hyprland/src/config/values/types/IntValue.hpp>
 #include <hyprland/src/config/values/types/StringValue.hpp>
 #include <hyprland/src/state/MonitorState.hpp>
-#include "hyprland/src/fullscreen/FullscreenController.hpp"
+#include <hyprland/src/fullscreen/FullscreenController.hpp>
 
 #include <cstring>
 
